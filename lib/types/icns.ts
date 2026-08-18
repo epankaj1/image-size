@@ -93,6 +93,11 @@ export const ICNS: IImage = {
 
     while (imageOffset < fileLength && imageOffset < inputLength) {
       const imageHeader = readImageHeader(input, imageOffset)
+
+      if (imageHeader[1] < SIZE_HEADER) {
+        throw new TypeError('Invalid ICNS, invalid entry length')
+      }
+
       const imageSize = getImageSize(imageHeader[0])
       images.push(imageSize)
       imageOffset += imageHeader[1]

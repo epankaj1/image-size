@@ -46,6 +46,38 @@ describe('Invalid invocation', () => {
   })
 })
 
+describe('ICNS security validation', () => {
+  it('should reject an ICNS image with a zero-length entry', () => {
+    const input = new Uint8Array([
+      // ICNS header
+      0x69,
+      0x63,
+      0x6e,
+      0x73, // "icns"
+      0x00,
+      0x00,
+      0x00,
+      0x10, // file length = 16
+
+      // ICNS entry
+      0x49,
+      0x43,
+      0x4f,
+      0x4e, // "ICON"
+      0x00,
+      0x00,
+      0x00,
+      0x00, // entry length = 0
+    ])
+
+    assert.throws(
+      () => imageSize(input),
+      TypeError,
+      'Invalid ICNS, invalid entry length',
+    )
+  })
+})
+
 describe('.types property', () => {
   it('should expose supported file types', () => {
     assert.deepEqual(types, [
